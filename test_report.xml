@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\dev\janko\PHPPestTesting\phpunit.xml" tests="19" assertions="24" errors="2" failures="1" skipped="0" time="3.224226">
+    <testsuite name="Unit" tests="1" assertions="1" errors="0" failures="0" skipped="0" time="0.023707">
+      <testsuite name="Tests\Unit\ExampleTest" file="tests\Unit\ExampleTest.php" tests="1" assertions="1" errors="0" failures="0" skipped="0" time="0.023707">
+        <testcase name="that true is true" file="tests\Unit\ExampleTest.php::that true is true" class="Tests\Unit\ExampleTest" classname="Tests.Unit.ExampleTest" assertions="1" time="0.023707"/>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Feature" tests="18" assertions="23" errors="2" failures="1" skipped="0" time="3.200519">
+      <testsuite name="Tests\Feature\DeleteCarTest" file="tests\Feature\DeleteCarTest.php" tests="2" assertions="3" errors="0" failures="0" skipped="0" time="0.296193">
+        <testcase name="DELETE /api/cars/{id} removes a car" file="tests\Feature\DeleteCarTest.php::DELETE /api/cars/{id} removes a car" class="Tests\Feature\DeleteCarTest" classname="Tests.Feature.DeleteCarTest" assertions="2" time="0.248720"/>
+        <testcase name="DELETE /api/cars/{id} returns 404 if car not found" file="tests\Feature\DeleteCarTest.php::DELETE /api/cars/{id} returns 404 if car not found" class="Tests\Feature\DeleteCarTest" classname="Tests.Feature.DeleteCarTest" assertions="1" time="0.047474"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\GetAllTest" file="tests\Feature\GetAllTest.php" tests="4" assertions="1" errors="2" failures="1" skipped="0" time="2.691129">
+        <testcase name="GET /api/cars exists" file="tests\Feature\GetAllTest.php::GET /api/cars exists" class="Tests\Feature\GetAllTest" classname="Tests.Feature.GetAllTest" assertions="0" time="1.527392"/>
+        <testcase name="GET /api/cars returns with 200 status code" file="tests\Feature\GetAllTest.php::GET /api/cars returns with 200 status code" class="Tests\Feature\GetAllTest" classname="Tests.Feature.GetAllTest" assertions="1" time="0.410986">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">GET /api/cars returns with 200 status codeExpected response status code [200] but received 500.
+Failed asserting that 500 is identical to 200.&#13;
+&#13;
+The following exception occurred during the last request:
+
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: cars in C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Connection.php:413
+Stack trace:
+#0 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Connection.php(413): PDO-&gt;prepare('select * from "...')
+#1 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Connection.php(820): Illuminate\Database\Connection-&gt;{closure:Illuminate\Database\Connection::select():404}('select * from "...', Array)
+#2 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Connection.php(787): Illuminate\Database\Connection-&gt;runQueryCallback('select * from "...', Array, Object(Closure))
+#3 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Connection.php(404): Illuminate\Database\Connection-&gt;run('select * from "...', Array, Object(Closure))
+#4 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3232): Illuminate\Database\Connection-&gt;select('select * from "...', Array, true)
+#5 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3217): Illuminate\Database\Query\Builder-&gt;runSelect()
+#6 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3807): Illuminate\Database\Query\Builder-&gt;{closure:Illuminate\Database\Query\Builder::get():3216}()
+#7 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3216): Illuminate\Database\Query\Builder-&gt;onceWithColumns(Array, Object(Closure))
+#8 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(902): Illuminate\Database\Query\Builder-&gt;get(Array)
+#9 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(884): Illuminate\Database\Eloquent\Builder-&gt;getModels(Array)
+#10 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(770): Illuminate\Database\Eloquent\Builder-&gt;get(Array)
+#11 C:\dev\janko\PHPPestTesting\app\Http\Controllers\CarController.php(15): Illuminate\Database\Eloquent\Model::all()
+#12 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(46): App\Http\Controllers\CarController-&gt;index()
+#13 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Route.php(265): Illuminate\Routing\ControllerDispatcher-&gt;dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\CarController), 'index')
+#14 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Route.php(211): Illuminate\Routing\Route-&gt;runController()
+#15 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Router.php(822): Illuminate\Routing\Route-&gt;run()
+#16 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router-&gt;{closure:Illuminate\Routing\Router::runRouteWithinStack():821}(Object(Illuminate\Http\Request))
+#17 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#18 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#19 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#20 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#21 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router-&gt;runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#22 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router-&gt;runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#23 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router-&gt;dispatchToRoute(Object(Illuminate\Http\Request))
+#24 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router-&gt;dispatch(Object(Illuminate\Http\Request))
+#25 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel-&gt;{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():197}(Object(Illuminate\Http\Request))
+#26 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#27 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#28 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#29 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#30 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#31 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#32 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#33 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#34 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#35 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#37 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#38 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#39 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#40 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#41 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#42 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#43 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#44 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#45 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#46 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel-&gt;sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#47 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel-&gt;handle(Object(Illuminate\Http\Request))
+#48 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(368): Illuminate\Foundation\Testing\TestCase-&gt;call('GET', '/api/cars', Array, Array, Array, Array)
+#49 C:\dev\janko\PHPPestTesting\tests\Feature\GetAllTest.php(10): Illuminate\Foundation\Testing\TestCase-&gt;get('/api/cars')
+#50 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\src\Factories\TestCaseMethodFactory.php(168): P\Tests\Feature\GetAllTest-&gt;{closure:C:\dev\janko\PHPPestTesting\tests\Feature\GetAllTest.php:9}()
+#51 [internal function]: P\Tests\Feature\GetAllTest-&gt;{closure:Pest\Factories\TestCaseMethodFactory::getClosure():158}()
+#52 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\src\Concerns\Testable.php(429): call_user_func_array(Object(Closure), Array)
+#53 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\src\Support\ExceptionTrace.php(26): P\Tests\Feature\GetAllTest-&gt;{closure:Pest\Concerns\Testable::__callClosure():429}()
+#54 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\src\Concerns\Testable.php(429): Pest\Support\ExceptionTrace::ensure(Object(Closure))
+#55 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\src\Concerns\Testable.php(331): P\Tests\Feature\GetAllTest-&gt;__callClosure(Object(Closure), Array)
+#56 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\src\Factories\TestCaseFactory.php(169) : eval()'d code(26): P\Tests\Feature\GetAllTest-&gt;__runTest(Object(Closure))
+#57 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\Framework\TestCase.php(1326): P\Tests\Feature\GetAllTest-&gt;__pest_evaluable_GET__api_cars_returns_with_200_status_code()
+#58 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase-&gt;runTest()
+#59 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(99): PHPUnit\Framework\TestCase-&gt;runBare()
+#60 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\Framework\TestCase.php(359): PHPUnit\Framework\TestRunner-&gt;run(Object(P\Tests\Feature\GetAllTest))
+#61 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase-&gt;run()
+#62 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite-&gt;run()
+#63 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite-&gt;run()
+#64 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite-&gt;run()
+#65 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\TextUI\Application.php(229): PHPUnit\TextUI\TestRunner-&gt;run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#66 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\src\Kernel.php(103): PHPUnit\TextUI\Application-&gt;run(Array)
+#67 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\bin\pest(184): Pest\Kernel-&gt;handle(Array, Array)
+#68 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\bin\pest(192): {closure:C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\bin\pest:18}()
+#69 {main}
+
+Next Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: cars (Connection: sqlite, Database: :memory:, SQL: select * from "cars") in C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Connection.php:831
+Stack trace:
+#0 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Connection.php(787): Illuminate\Database\Connection-&gt;runQueryCallback('select * from "...', Array, Object(Closure))
+#1 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Connection.php(404): Illuminate\Database\Connection-&gt;run('select * from "...', Array, Object(Closure))
+#2 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3232): Illuminate\Database\Connection-&gt;select('select * from "...', Array, true)
+#3 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3217): Illuminate\Database\Query\Builder-&gt;runSelect()
+#4 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3807): Illuminate\Database\Query\Builder-&gt;{closure:Illuminate\Database\Query\Builder::get():3216}()
+#5 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3216): Illuminate\Database\Query\Builder-&gt;onceWithColumns(Array, Object(Closure))
+#6 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(902): Illuminate\Database\Query\Builder-&gt;get(Array)
+#7 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(884): Illuminate\Database\Eloquent\Builder-&gt;getModels(Array)
+#8 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(770): Illuminate\Database\Eloquent\Builder-&gt;get(Array)
+#9 C:\dev\janko\PHPPestTesting\app\Http\Controllers\CarController.php(15): Illuminate\Database\Eloquent\Model::all()
+#10 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(46): App\Http\Controllers\CarController-&gt;index()
+#11 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Route.php(265): Illuminate\Routing\ControllerDispatcher-&gt;dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\CarController), 'index')
+#12 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Route.php(211): Illuminate\Routing\Route-&gt;runController()
+#13 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Router.php(822): Illuminate\Routing\Route-&gt;run()
+#14 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router-&gt;{closure:Illuminate\Routing\Router::runRouteWithinStack():821}(Object(Illuminate\Http\Request))
+#15 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#16 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#17 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#18 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#19 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router-&gt;runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#20 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router-&gt;runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#21 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router-&gt;dispatchToRoute(Object(Illuminate\Http\Request))
+#22 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router-&gt;dispatch(Object(Illuminate\Http\Request))
+#23 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel-&gt;{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():197}(Object(Illuminate\Http\Request))
+#24 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#25 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#26 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#28 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#29 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#30 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#31 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#32 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#33 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#34 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#35 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#37 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#38 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#39 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#40 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#41 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#42 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#43 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#44 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel-&gt;sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#45 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel-&gt;handle(Object(Illuminate\Http\Request))
+#46 C:\dev\janko\PHPPestTesting\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(368): Illuminate\Foundation\Testing\TestCase-&gt;call('GET', '/api/cars', Array, Array, Array, Array)
+#47 C:\dev\janko\PHPPestTesting\tests\Feature\GetAllTest.php(10): Illuminate\Foundation\Testing\TestCase-&gt;get('/api/cars')
+#48 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\src\Factories\TestCaseMethodFactory.php(168): P\Tests\Feature\GetAllTest-&gt;{closure:C:\dev\janko\PHPPestTesting\tests\Feature\GetAllTest.php:9}()
+#49 [internal function]: P\Tests\Feature\GetAllTest-&gt;{closure:Pest\Factories\TestCaseMethodFactory::getClosure():158}()
+#50 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\src\Concerns\Testable.php(429): call_user_func_array(Object(Closure), Array)
+#51 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\src\Support\ExceptionTrace.php(26): P\Tests\Feature\GetAllTest-&gt;{closure:Pest\Concerns\Testable::__callClosure():429}()
+#52 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\src\Concerns\Testable.php(429): Pest\Support\ExceptionTrace::ensure(Object(Closure))
+#53 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\src\Concerns\Testable.php(331): P\Tests\Feature\GetAllTest-&gt;__callClosure(Object(Closure), Array)
+#54 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\src\Factories\TestCaseFactory.php(169) : eval()'d code(26): P\Tests\Feature\GetAllTest-&gt;__runTest(Object(Closure))
+#55 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\Framework\TestCase.php(1326): P\Tests\Feature\GetAllTest-&gt;__pest_evaluable_GET__api_cars_returns_with_200_status_code()
+#56 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase-&gt;runTest()
+#57 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(99): PHPUnit\Framework\TestCase-&gt;runBare()
+#58 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\Framework\TestCase.php(359): PHPUnit\Framework\TestRunner-&gt;run(Object(P\Tests\Feature\GetAllTest))
+#59 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase-&gt;run()
+#60 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite-&gt;run()
+#61 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite-&gt;run()
+#62 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite-&gt;run()
+#63 C:\dev\janko\PHPPestTesting\vendor\phpunit\phpunit\src\TextUI\Application.php(229): PHPUnit\TextUI\TestRunner-&gt;run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#64 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\src\Kernel.php(103): PHPUnit\TextUI\Application-&gt;run(Array)
+#65 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\bin\pest(184): Pest\Kernel-&gt;handle(Array, Array)
+#66 C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\bin\pest(192): {closure:C:\dev\janko\PHPPestTesting\vendor\pestphp\pest\bin\pest:18}()
+#67 {main}
+
+----------------------------------------------------------------------------------
+
+SQLSTATE[HY000]: General error: 1 no such table: cars (Connection: sqlite, Database: :memory:, SQL: select * from "cars")&#13;
+&#13;
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:45
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:174
+at tests\Feature\GetAllTest.php:12</failure>
+        </testcase>
+        <testcase name="GET /api/cars calls the relevant controller, checked by data not being null" file="tests\Feature\GetAllTest.php::GET /api/cars calls the relevant controller, checked by data not being null" class="Tests\Feature\GetAllTest" classname="Tests.Feature.GetAllTest" assertions="0" time="0.351171">
+          <error type="Illuminate\Database\QueryException">GET /api/cars calls the relevant controller, checked by data not being nullIlluminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: cars (Connection: sqlite, Database: :memory:, SQL: select * from "cars")&#13;
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:413
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:820
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:787
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:404
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3232
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3217
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3807
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3216
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:902
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:884
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:770
+at app\Http\Controllers\CarController.php:15
+at vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php:46
+at vendor\laravel\framework\src\Illuminate\Routing\Route.php:265
+at vendor\laravel\framework\src\Illuminate\Routing\Route.php:211
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:822
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+at vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php:50
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:821
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:800
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:764
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:753
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:200
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php:21
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php:31
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php:21
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php:51
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php:27
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php:109
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php:61
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php:58
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php:22
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php:26
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:175
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:144
+at vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php:607
+at vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php:368
+at tests\Feature\GetAllTest.php:16
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: cars
+
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:413
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:820
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:787
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:404
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3232
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3217
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3807
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3216
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:902
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:884
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:770
+at app\Http\Controllers\CarController.php:15
+at vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php:46
+at vendor\laravel\framework\src\Illuminate\Routing\Route.php:265
+at vendor\laravel\framework\src\Illuminate\Routing\Route.php:211
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:822
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+at vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php:50
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:821
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:800
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:764
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:753
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:200
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php:21
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php:31
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php:21
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php:51
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php:27
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php:109
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php:61
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php:58
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php:22
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php:26
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:175
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:144
+at vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php:607
+at vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php:368
+at tests\Feature\GetAllTest.php:16</error>
+        </testcase>
+        <testcase name="GET /api/cars returns data in a JSON array format" file="tests\Feature\GetAllTest.php::GET /api/cars returns data in a JSON array format" class="Tests\Feature\GetAllTest" classname="Tests.Feature.GetAllTest" assertions="0" time="0.401581">
+          <error type="Illuminate\Database\QueryException">GET /api/cars returns data in a JSON array formatIlluminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: cars (Connection: sqlite, Database: :memory:, SQL: select * from "cars")&#13;
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:413
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:820
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:787
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:404
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3232
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3217
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3807
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3216
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:902
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:884
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:770
+at app\Http\Controllers\CarController.php:15
+at vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php:46
+at vendor\laravel\framework\src\Illuminate\Routing\Route.php:265
+at vendor\laravel\framework\src\Illuminate\Routing\Route.php:211
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:822
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+at vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php:50
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:821
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:800
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:764
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:753
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:200
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php:21
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php:31
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php:21
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php:51
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php:27
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php:109
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php:61
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php:58
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php:22
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php:26
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:175
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:144
+at vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php:607
+at vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php:368
+at tests\Feature\GetAllTest.php:21
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: cars
+
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:413
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:820
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:787
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:404
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3232
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3217
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3807
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3216
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:902
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:884
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:770
+at app\Http\Controllers\CarController.php:15
+at vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php:46
+at vendor\laravel\framework\src\Illuminate\Routing\Route.php:265
+at vendor\laravel\framework\src\Illuminate\Routing\Route.php:211
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:822
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+at vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php:50
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:821
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:800
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:764
+at vendor\laravel\framework\src\Illuminate\Routing\Router.php:753
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:200
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php:21
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php:31
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php:21
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php:51
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php:27
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php:109
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php:61
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php:58
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php:22
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php:26
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:219
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:175
+at vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:144
+at vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php:607
+at vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php:368
+at tests\Feature\GetAllTest.php:21</error>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\Feature\GetOneTest" file="tests\Feature\GetOneTest.php" tests="6" assertions="6" errors="0" failures="0" skipped="0" time="0.087050">
+        <testcase name="GET /api/cars/{id} exists" file="tests\Feature\GetOneTest.php::GET /api/cars/{id} exists" class="Tests\Feature\GetOneTest" classname="Tests.Feature.GetOneTest" assertions="1" time="0.018881"/>
+        <testcase name="GET /api/cars/{id} returns with 200 status code" file="tests\Feature\GetOneTest.php::GET /api/cars/{id} returns with 200 status code" class="Tests\Feature\GetOneTest" classname="Tests.Feature.GetOneTest" assertions="1" time="0.011528"/>
+        <testcase name="GET /api/cars/{id} calls the relevant controller, checked by data not being null" file="tests\Feature\GetOneTest.php::GET /api/cars/{id} calls the relevant controller, checked by data not being null" class="Tests\Feature\GetOneTest" classname="Tests.Feature.GetOneTest" assertions="1" time="0.015299"/>
+        <testcase name="GET /api/cars/{id} returns data in a JSON object format" file="tests\Feature\GetOneTest.php::GET /api/cars/{id} returns data in a JSON object format" class="Tests\Feature\GetOneTest" classname="Tests.Feature.GetOneTest" assertions="1" time="0.016503"/>
+        <testcase name="GET /api/cars/{id} returns the id specified in the url" file="tests\Feature\GetOneTest.php::GET /api/cars/{id} returns the id specified in the url" class="Tests\Feature\GetOneTest" classname="Tests.Feature.GetOneTest" assertions="1" time="0.012137"/>
+        <testcase name="GET /api/cars/{id} gives 404 code if id is not found" file="tests\Feature\GetOneTest.php::GET /api/cars/{id} gives 404 code if id is not found" class="Tests\Feature\GetOneTest" classname="Tests.Feature.GetOneTest" assertions="1" time="0.012702"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\SearchCarTest" file="tests\Feature\SearchCarTest.php" tests="2" assertions="3" errors="0" failures="0" skipped="0" time="0.026114">
+        <testcase name="GET /api/cars/car/{name} returns cars matching name" file="tests\Feature\SearchCarTest.php::GET /api/cars/car/{name} returns cars matching name" class="Tests\Feature\SearchCarTest" classname="Tests.Feature.SearchCarTest" assertions="2" time="0.015486"/>
+        <testcase name="GET /api/cars/car/{name} returns 404 if no car matches" file="tests\Feature\SearchCarTest.php::GET /api/cars/car/{name} returns 404 if no car matches" class="Tests\Feature\SearchCarTest" classname="Tests.Feature.SearchCarTest" assertions="1" time="0.010629"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\StoreCarTest" file="tests\Feature\StoreCarTest.php" tests="2" assertions="6" errors="0" failures="0" skipped="0" time="0.053712">
+        <testcase name="POST /api/cars creates a new car" file="tests\Feature\StoreCarTest.php::POST /api/cars creates a new car" class="Tests\Feature\StoreCarTest" classname="Tests.Feature.StoreCarTest" assertions="3" time="0.023971"/>
+        <testcase name="POST /api/cars validation fails if Name is missing" file="tests\Feature\StoreCarTest.php::POST /api/cars validation fails if Name is missing" class="Tests\Feature\StoreCarTest" classname="Tests.Feature.StoreCarTest" assertions="3" time="0.029741"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\UpdateCarTest" file="tests\Feature\UpdateCarTest.php" tests="2" assertions="4" errors="0" failures="0" skipped="0" time="0.046320">
+        <testcase name="PUT /api/cars/{id} updates an existing car" file="tests\Feature\UpdateCarTest.php::PUT /api/cars/{id} updates an existing car" class="Tests\Feature\UpdateCarTest" classname="Tests.Feature.UpdateCarTest" assertions="3" time="0.022554"/>
+        <testcase name="PUT /api/cars/{id} returns 404 if car not found" file="tests\Feature\UpdateCarTest.php::PUT /api/cars/{id} returns 404 if car not found" class="Tests\Feature\UpdateCarTest" classname="Tests.Feature.UpdateCarTest" assertions="1" time="0.023766"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>
